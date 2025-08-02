@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    }
+  ],
+  "env": {
+    "DATABASE_URL": "@your-database-url",
+    "JWT_SECRET": "@your-jwt-secret"
+  },
+  "build": {
+    "env": {
+      "DATABASE_URL": "@your-database-url",
+      "JWT_SECRET": "@your-jwt-secret"
+    }
+  }
+}

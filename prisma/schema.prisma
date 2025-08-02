@@ -1,0 +1,44 @@
+model User {
+  id          Int      @id @default(autoincrement())
+  username    String   @unique
+  password    String
+  role        String   @default("user")
+  created_at  DateTime @default(now())
+}
+
+model GameRequest {
+  id            Int      @id @default(autoincrement())
+  game_name     String
+  game_link     String
+  requester_name String
+  image_path    String?
+  status        String   @default("pending")
+  requested_by  Int
+  duplicate_of  Int?
+  played_at     DateTime?
+  created_at    DateTime @default(now())
+
+  requester     User     @relation(fields: [requested_by], references: [id])
+}
+
+model FanArt {
+  id            Int      @id @default(autoincrement())
+  title         String
+  artist_name   String
+  image_path    String
+  status        String   @default("pending")
+  description   String?
+  submitted_by  Int
+  created_at    DateTime @default(now())
+
+  submitter     User     @relation(fields: [submitted_by], references: [id])
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
